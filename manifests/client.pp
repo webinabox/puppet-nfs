@@ -40,7 +40,7 @@ class nfs::client (
   $mounts              = undef
 ) inherits nfs::params {
 
-  validate_bool($nfs_v4)
+  assert_type(Boolean, $nfs_v4)
 
   # ensure dependencies for mount
 
