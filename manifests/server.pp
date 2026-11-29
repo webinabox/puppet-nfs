@@ -30,10 +30,10 @@
 #
 #  class { nfs::server:
 #    nfs_v4                      => true,
-#     nfs_v4_export_root_clients => "*.${::domain}(ro,fsid=root,insecure,no_subtree_check,async,root_squash)",
+#     nfs_v4_export_root_clients => "*.${facts['networking']['domain']}(ro,fsid=root,insecure,no_subtree_check,async,root_squash)",
 #    # Generally parameters below have sane defaults.
 #    nfs_v4_export_root  => "/export",
-#    nfs_v4_idmap_domain => $::domain,
+#    nfs_v4_idmap_domain => $facts['networking']['domain'],
 #  }
 
 class nfs::server (
@@ -59,10 +59,10 @@ class nfs::server (
   $exports                      = undef,
 ) inherits nfs::params {
 
-  validate_bool($nfs_v4)
-  validate_bool($service_manage)
-  validate_bool($nfs_v4_root_export_remounts)
-  validate_bool($nfs_v4_root_export_atboot)
+  assert_type(Boolean, $nfs_v4)
+  assert_type(Boolean, $service_manage)
+  assert_type(Boolean, $nfs_v4_root_export_remounts)
+  assert_type(Boolean, $nfs_v4_root_export_atboot)
 
   class { "nfs::server::${::nfs::params::osfamily}":
     nfs_v4              => $nfs_v4,

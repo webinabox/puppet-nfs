@@ -20,7 +20,7 @@
 #  Domain setting for idmapd, must be the same across server
 #  and clients.
 #
-#  Default is to use $::domain fact.
+#  Default is to use $facts['networking']['domain'] fact.
 #
 # === Examples
 #
@@ -29,7 +29,7 @@
 #    nfs_v4              => true,
 #    # Generally parameters below have sane defaults.
 #    nfs_v4_mount_root  => "/srv",
-#    nfs_v4_idmap_domain => $::domain,
+#    nfs_v4_idmap_domain => $facts['networking']['domain'],
 #  }
 
 class nfs::client (
@@ -40,7 +40,7 @@ class nfs::client (
   $mounts              = undef
 ) inherits nfs::params {
 
-  validate_bool($nfs_v4)
+  assert_type(Boolean, $nfs_v4)
 
   # ensure dependencies for mount
 

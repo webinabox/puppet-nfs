@@ -3,7 +3,7 @@
 
 class nfs::client::redhat::params {
 
-  case $::operatingsystemrelease {
+  case $facts['os']['release']['full'] {
     /^5\.\d+/: {
       $osmajor = 5
     }
@@ -26,7 +26,7 @@ class nfs::client::redhat::params {
       $osmajor = 7
     }
     default:{
-      fail("Operatingsystemrelease ${::operatingsystemrelease} not supported")
+      fail("Operatingsystemrelease ${facts['os']['release']['full']} not supported")
     }
   }
 }
