@@ -1,6 +1,6 @@
 class nfs::client::ubuntu::service {
 
-  case $::lsbdistcodename {
+  case $facts['os']['distro']['codename'] {
     'xenial', 'bionic', 'eoan': { $rpc_service = 'rpcbind.socket' }
     default: { $rpc_service = 'rpcbind' }
   }
@@ -12,7 +12,7 @@ class nfs::client::ubuntu::service {
   }
 
   if $nfs::client::ubuntu::nfs_v4 {
-    if versioncmp($::lsbdistrelease, '16.04') < 0 {
+    if versioncmp($facts['os']['distro']['release']['full'], '16.04') < 0 {
       service { 'idmapd':
         ensure    => running,
         enable    => true,

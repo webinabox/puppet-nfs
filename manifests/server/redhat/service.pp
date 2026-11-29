@@ -1,7 +1,7 @@
 class nfs::server::redhat::service {
 
   if $nfs::server::redhat::service_manage {
-    if $::operatingsystemmajrelease and $::operatingsystemmajrelease =~ /^7/ {
+    if $facts['os']['release']['major'] and $facts['os']['release']['major'] =~ /^7/ {
       $service_name = 'nfs-server'
     } else {
       $service_name = 'nfs'
